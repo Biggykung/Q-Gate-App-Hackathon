@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const mysql = require('mysql2');
 
-const envPath = path.join(__dirname, '..', '.env');
+const envPath = path.join(__dirname, '..', '..', '.env');
 const database = process.env.DB_NAME || 'health_gate';
 if (!/^[a-zA-Z0-9_]+$/.test(database)) throw new Error('DB_NAME may contain only letters, numbers, and underscores.');
 const adminUser = process.env.DB_ADMIN_USER || process.env.DB_USER;

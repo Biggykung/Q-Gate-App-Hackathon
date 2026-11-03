@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { getUACRCategory, evaluateUACRRisk } = require('../utils');
+const { getUACRCategory, evaluateUACRRisk } = require('../../frontend/utils');
 const { isValidPatientPayload, isValidScreeningPayload, isValidRegistrationPayload, isValidPatientPortalCode } = require('../validation');
 const { hashPassword, verifyPassword, signSession, verifySession, signPatientCaseAccess, verifyPatientCaseAccess } = require('../security');
 

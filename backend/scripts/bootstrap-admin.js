@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const mysql = require('mysql2');
 const { hashPassword } = require('../security');
 
-const envPath = path.join(__dirname, '..', '.env');
+const envPath = path.join(__dirname, '..', '..', '.env');
 const username = process.env.KIDQ_BOOTSTRAP_USERNAME || 'admin';
 
 function updateEnv(lines, key, value) {

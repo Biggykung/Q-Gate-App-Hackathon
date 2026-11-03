@@ -4,6 +4,7 @@
   const isLoginPage = pathname.endsWith('/login.html');
   const isRegisterPage = pathname.endsWith('/register.html');
   const isPatientPortal = pathname.endsWith('/patient.html');
+  const isDeveloperPage = pathname.endsWith('/developer.html');
   const isPublicAuthPage = isLoginPage || isRegisterPage;
   document.documentElement.classList.add('auth-pending');
 
@@ -150,6 +151,10 @@
       if (!data.authenticated) {
         const next = `${window.location.pathname}${window.location.search}`;
         window.location.replace(`/login.html?next=${encodeURIComponent(next)}`);
+        return null;
+      }
+      if (isDeveloperPage && data.user.role !== 'admin') {
+        window.location.replace('/');
         return null;
       }
       if (data.user.role === 'patient' && !isPatientPortal) {

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>จัดการบัญชี | KID-Q</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="auth.js?v=7"></script>
+  <script src="developer.js?v=1" defer></script>
+</head>
+<body class="site-background min-h-screen px-4 py-8 text-slate-800">
+  <main class="mx-auto max-w-5xl space-y-5">
+    <header class="surface-soft border border-soft rounded-2xl p-5 shadow-lg sm:flex sm:items-center sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold tracking-wide text-emerald-800">KID-Q · ADMIN</p>
+        <h1 class="mt-1 text-2xl font-bold text-slate-900">จัดการบัญชีผู้ใช้</h1>
+        <p class="mt-1 text-sm text-slate-600">ดูบัญชี เปลี่ยน role และตั้งรหัสผ่านใหม่</p>
+      </div>
+      <div class="mt-4 flex gap-2 sm:mt-0">
+        <a href="index.html" class="rounded-lg border border-field px-4 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-100">กลับหน้าหลัก</a>
+        <button id="logoutButton" type="button" class="rounded-lg bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:from-rose-500 hover:to-orange-400">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <section class="surface-soft border border-soft rounded-2xl p-5 shadow-sm">
+      <p class="text-sm font-semibold text-slate-900">เกี่ยวกับรหัสผ่าน</p>
+      <p class="mt-1 text-sm leading-6 text-slate-700">ระบบไม่เก็บรหัสผ่านที่อ่านกลับได้ หากผู้ใช้ลืมรหัส ให้กดตั้งรหัสใหม่ ระบบจะแสดงรหัสชั่วคราวครั้งเดียว กรุณาส่งให้เจ้าของบัญชีเป็นการส่วนตัว</p>
+    </section>
+
+    <p id="accountStatus" class="text-sm font-medium text-white" role="status" aria-live="polite">กำลังโหลดบัญชี...</p>
+    <section id="accountList" class="space-y-4" aria-label="รายการบัญชี"></section>
+  </main>
+</body>
+</html>

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const mysql = require('mysql2');
 
-const envPath = path.join(__dirname, '..', '.env');
+const envPath = path.join(__dirname, '..', '..', '.env');
 const adminUser = process.env.DB_ADMIN_USER || process.env.DB_USER;
 const oldPassword = process.env.DB_ADMIN_PASSWORD || process.env.DB_PASSWORD;
 if (!adminUser || !oldPassword) throw new Error('Set DB_ADMIN_USER and DB_ADMIN_PASSWORD in .env first.');

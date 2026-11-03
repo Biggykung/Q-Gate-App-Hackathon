@@ -111,12 +111,16 @@ Do not seed a database containing real patient records.
 
 ## Main pages
 
-- `index.html` — Register patients and record screening results.
-- `dashboard.html` — Review the Referral Queue and UACR categories.
-- `kidney-twin.html` — Explore the educational lifestyle simulation.
-- `login.html` — Sign in.
-- `register.html` — Register a patient or request a staff account.
-- `patient.html` — View the signed-in patient’s own screening and AI results.
-- `server.js` — Express server and API routes.
+- `frontend/index.html` — Register patients and record screening results.
+- `frontend/dashboard.html` — Review the Referral Queue and UACR categories.
+- `frontend/kidney-twin.html` — Explore the educational lifestyle simulation.
+- `frontend/login.html` — Sign in.
+- `frontend/register.html` — Register a patient or request a staff account.
+- `frontend/patient.html` — View the signed-in patient’s own screening and AI results.
+- `frontend/developer.html` — Admin-only account management and password reset page.
+- `backend/app.js` — Configure Express middleware and mount the API router.
+- `backend/routes.js` — Define API endpoints and their request handling.
+- `backend/db/` — Configure the MySQL connection and store schema and seed SQL files.
+- `backend/server.js` — Connect to MySQL and start the HTTP server.
 
 > KID-Q supports screening workflows and provides educational information. It is not a diagnostic tool. Qualified healthcare professionals should make clinical decisions using confirmed test results.

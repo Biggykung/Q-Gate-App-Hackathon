@@ -4,21 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#064e3b">
-  <title>ผลตรวจของฉัน | KID-Q</title>
+  <title>ผลตรวจของฉัน</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css?v=3">
-  <script src="auth.js?v=6"></script>
+  <script src="auth.js?v=7"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C30.7 5 15 20.7 15 40c0 23.3 35 55 35 55s35-31.7 35-55C85 20.7 69.3 5 50 5zm0 50c-9.4 0-17-7.6-17-17s7.6-17 17-17 17 7.6 17 17-7.6 17-17 17z' fill='%23e53935'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23eeeeee'/%3E%3Cpath d='M47 28h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%23e53935'/%3E%3C/svg%3E">
 </head>
 <body class="min-h-screen site-background px-4 py-8 text-slate-800 sm:p-6">
   <main class="mx-auto max-w-4xl space-y-6">
     <header class="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-600 p-6 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p class="text-sm font-medium text-emerald-100">KID-Q · HEALTH SCREENING</p>
+        <p class="text-sm font-medium text-emerald-100">HEALTH SCREENING</p>
         <h1 class="mt-1 text-2xl font-bold tracking-tight">ผลตรวจของฉัน</h1>
         <p class="mt-1 text-sm text-emerald-100">ข้อมูลสุขภาพและคำแนะนำสำหรับบัญชีของคุณ</p>
       </div>
-      <button id="logoutButton" type="button" class="self-start rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20 sm:self-auto">ออกจากระบบ</button>
+      <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+        <a href="kidney-twin.html" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-emerald-800 shadow-sm hover:bg-emerald-50">
+          จำลอง Kidney Twin ของฉัน
+        </a>
+        <button id="logoutButton" type="button" class="rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20">
+          ออกจากระบบ
+        </button>
+      </div>
     </header>
 
     <section class="rounded-2xl border border-soft surface-soft p-6 shadow-sm">
@@ -46,76 +53,6 @@
       หากมีอาการผิดปกติหรือกังวลเกี่ยวกับผลตรวจ โปรดติดต่อบุคลากรทางการแพทย์เพื่อรับคำแนะนำและการตรวจยืนยัน
     </aside>
   </main>
-
-  <script>
-    const screeningDetails = document.getElementById('screeningDetails');
-    const recommendations = document.getElementById('recommendations');
-
-    function detailCard(label, value) {
-      const card = document.createElement('div');
-      card.className = 'rounded-xl border border-soft bg-white/70 p-4';
-      const title = document.createElement('p');
-      title.className = 'text-xs text-slate-500';
-      title.textContent = label;
-      const result = document.createElement('p');
-      result.className = 'mt-1 font-semibold text-slate-900';
-      result.textContent = value ?? '—';
-      card.append(title, result);
-      return card;
-    }
-
-    function displayDate(value) {
-      if (!value) return '';
-      const date = new Date(value);
-      return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('th-TH');
-    }
-
-    async function loadPatientPortal() {
-      try {
-        const response = await fetch('/api/patient/me', { credentials: 'same-origin' });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
-
-        document.getElementById('patientName').textContent = data.patient.name || 'คนไข้';
-        document.getElementById('patientAge').textContent = 'อายุ ' + (data.patient.age ?? '—') + ' ปี';
-        screeningDetails.replaceChildren();
-        if (data.screening) {
-          screeningDetails.append(
-            detailCard('น้ำตาลในเลือด', data.screening.blood_sugar == null ? '—' : data.screening.blood_sugar + ' mg/dL'),
-            detailCard('ความดันโลหิต', data.screening.blood_pressure || '—'),
-            detailCard('UACR', data.screening.uacr == null ? '—' : data.screening.uacr + ' mg/g')
-          );
-          document.getElementById('screeningDate').textContent = 'บันทึกเมื่อ ' + displayDate(data.screening.created_at);
-        } else {
-          screeningDetails.textContent = 'ยังไม่มีผลตรวจในระบบ';
-        }
-
-        recommendations.replaceChildren();
-        if (!Array.isArray(data.recommendations) || data.recommendations.length === 0) {
-          recommendations.textContent = 'ยังไม่มีคำแนะนำจาก AI';
-          return;
-        }
-        data.recommendations.forEach((item) => {
-          const article = document.createElement('article');
-          article.className = 'rounded-xl border border-soft bg-white/70 p-4';
-          const date = document.createElement('p');
-          date.className = 'mb-2 text-xs text-slate-500';
-          date.textContent = displayDate(item.created_at);
-          const text = document.createElement('p');
-          text.className = 'whitespace-pre-line text-sm leading-6 text-slate-700';
-          text.textContent = item.ai_response_text;
-          article.append(date, text);
-          recommendations.append(article);
-        });
-      } catch (error) {
-        document.getElementById('patientName').textContent = 'ไม่สามารถโหลดข้อมูลได้';
-        document.getElementById('patientAge').textContent = error.message || 'กรุณาลองใหม่ภายหลัง';
-        screeningDetails.replaceChildren();
-        recommendations.replaceChildren();
-      }
-    }
-
-    window.KIDQ_AUTH_READY.then((user) => { if (user?.role === 'patient') loadPatientPortal(); });
-  </script>
+  <script src="patient.js"></script>
 </body>
 </html>

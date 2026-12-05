@@ -4,6 +4,7 @@
   const isLoginPage = pathname.endsWith('/login.html');
   const isRegisterPage = pathname.endsWith('/register.html');
   const isPatientPortal = pathname.endsWith('/patient.html');
+  const isKidneyTwinPage = pathname.endsWith('/kidney-twin.html');
   const isDeveloperPage = pathname.endsWith('/developer.html');
   const isPublicAuthPage = isLoginPage || isRegisterPage;
   document.documentElement.classList.add('auth-pending');
@@ -157,7 +158,7 @@
         window.location.replace('/');
         return null;
       }
-      if (data.user.role === 'patient' && !isPatientPortal) {
+      if (data.user.role === 'patient' && !isPatientPortal && !isKidneyTwinPage) {
         window.location.replace('/patient.html');
         return null;
       }

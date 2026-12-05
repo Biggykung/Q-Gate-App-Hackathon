@@ -456,7 +456,23 @@ router.delete('/api/patients/:id', requireAuth, requireRole('admin'), async (req
   }
 });
 
-const frontendFiles = new Set(['index.html', 'dashboard.html', 'kidney-twin.html', 'login.html', 'register.html', 'patient.html', 'developer.html', 'app.js', 'auth.js', 'utils.js', 'styles.css', 'developer.js']);
+const frontendFiles = new Set([
+  'index.html',
+  'dashboard.html',
+  'kidney-twin.html',
+  'login.html',
+  'register.html',
+  'patient.html',
+  'developer.html',
+  'app.js',
+  'auth.js',
+  'utils.js',
+  'styles.css',
+  'developer.js',
+  'patient.js',
+  'dashboard.js',
+  'kidney-twin.js'
+]);
 router.get('/', (_req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html')));
 router.get('/:file', (req, res, next) => {
   if (!frontendFiles.has(req.params.file)) return next();

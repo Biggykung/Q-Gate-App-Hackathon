@@ -6,10 +6,10 @@ KID-Q is a web app for kidney-health screening workflows. It supports patient re
 
 - Register patients and record screening results.
 - Classify UACR risk into A1, A2, or A3 categories and review follow-up cases in the Referral Queue.
-- Use Kidney Twin to explore how lifestyle changes may affect illustrative kidney-health indicators. The simulation is educational, not predictive.
+- Use Kidney Twin to explore how lifestyle changes may affect illustrative kidney-health indicators. Clinicians and administrators can select patient records for simulation, while patients can simulate using only their own data. The simulation is educational, not predictive.
 - Generate preliminary guidance with the Google Gemini API.
-- Give patients access to their own latest screening and AI recommendations through an account linked to their patient record.
-- Restrict pages and API actions by role.
+- Give patients access to their own latest screening, AI recommendations, and personal Kidney Twin view through an account linked to their patient record.
+- Restrict pages, navigation controls, and API actions by role.
 
 ## Technology
 
@@ -78,12 +78,12 @@ Keep `.env` private and never commit it. You can optionally rotate the MySQL adm
 
 | Role | Access |
 | --- | --- |
-| `admin` | Review and manage records, including deleting patients. |
-| `clinician` | Register and screen patients, review the Referral Queue, and issue patient-portal codes. |
-| `viewer` | Register and screen cases they create, use Kidney Twin, and request AI analysis for those cases. Cannot access the Referral Queue or other users’ cases. |
-| `patient` | View only their own latest screening and AI recommendations. |
+| `admin` | Review and manage records (including deleting patients), select patients in Kidney Twin, and manage user roles or reset passwords. |
+| `clinician` | Register and screen patients, review the Referral Queue, select patients in Kidney Twin, and issue patient-portal codes. |
+| `viewer` | Register and screen cases they create, use Kidney Twin with illustrative sample data, and request AI analysis for those cases. Cannot access the Referral Queue or other users’ cases. |
+| `patient` | View only their own latest screening, AI recommendations, and personal Kidney Twin simulation. |
 
-Patients create an account from `register.html` with a one-time code supplied by clinic staff. The code expires after 30 days and can be used once. Staff can issue a code for an existing patient from the Referral Queue. Staff registrations without a patient code remain inactive until approved by an administrator.
+Patients create an account from `register.html` with a one-time code supplied by clinic staff. The code expires after 30 days and can be used once. Staff can issue a code for an existing patient from the Referral Queue. Staff registrations without a patient code remain inactive until approved by an administrator via `developer.html` or the terminal.
 
 Approve a pending staff account from a terminal:
 
@@ -109,17 +109,17 @@ npm run seed-demo
 
 Do not seed a database containing real patient records.
 
-## Main pages
+## Main files
 
-- `frontend/index.html` — Register patients and record screening results.
-- `frontend/dashboard.html` — Review the Referral Queue and UACR categories.
-- `frontend/kidney-twin.html` — Explore the educational lifestyle simulation.
-- `frontend/login.html` — Sign in.
-- `frontend/register.html` — Register a patient or request a staff account.
-- `frontend/patient.html` — View the signed-in patient’s own screening and AI results.
-- `frontend/developer.html` — Admin-only account management and password reset page.
+- `frontend/index.html` & `frontend/app.js` — Register patients and record screening results.
+- `frontend/dashboard.html` & `frontend/dashboard.js` — Review the Referral Queue and UACR categories.
+- `frontend/kidney-twin.html` & `frontend/kidney-twin.js` — Explore the educational lifestyle simulation.
+- `frontend/patient.html` & `frontend/patient.js` — View the signed-in patient’s own screening and AI results.
+- `frontend/developer.html` & `frontend/developer.js` — Admin-only account management and password reset page.
+- `frontend/login.html` & `frontend/register.html` — Sign in and account registration pages.
+- `frontend/auth.js`, `frontend/utils.js`, & `frontend/styles.css` — Role-based access control, UACR classification helpers, and shared styles.
 - `backend/app.js` — Configure Express middleware and mount the API router.
-- `backend/routes.js` — Define API endpoints and their request handling.
+- `backend/routes.js` — Define API endpoints, static file whitelist, and request handling.
 - `backend/db/` — Configure the MySQL connection and store schema and seed SQL files.
 - `backend/server.js` — Connect to MySQL and start the HTTP server.
 

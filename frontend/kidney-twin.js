@@ -26,8 +26,11 @@ function initPatientData(name, age, uacrValue) {
   BASE_KIDNEY_AGE = pAge + 13;
   BASE_RISK = hasUacr ? (uacr < 30 ? 15 : uacr <= 300 ? 42 : 72) : 42;
 
-  document.getElementById('patient-name').innerText = name || 'ไม่ระบุชื่อ';
-  document.getElementById('patient-age').innerText = pAge;
+  const nameEl = document.getElementById('patient-name');
+  const ageEl = document.getElementById('patient-age');
+  if (nameEl) nameEl.innerText = name || 'ไม่ระบุชื่อ';
+  if (ageEl) ageEl.innerText = pAge;
+
   updateSimulation();
 }
 
@@ -87,15 +90,10 @@ sodiumSlider.addEventListener('input', updateSimulation);
 sugarSlider.addEventListener('input', updateSimulation);
 exerciseSlider.addEventListener('input', updateSimulation);
 
-// ตรวจสอบสิทธิ์ก่อนโหลดข้อมูล
 window.KIDQ_AUTH_READY.then(async (user) => {
   if (!user) return;
 
   if (user.role === 'patient') {
-
-    const backBtn = document.querySelector('a[href="dashboard.html"]');
-    if (backBtn) backBtn.href = 'patient.html';
-    
     if (window.location.search) {
       window.history.replaceState({}, '', window.location.pathname);
     }
@@ -110,14 +108,56 @@ window.KIDQ_AUTH_READY.then(async (user) => {
         data.screening?.uacr
       );
     } catch (error) {
-      document.getElementById('patient-name').innerText = 'ไม่สามารถโหลดข้อมูลได้';
+      const nameEl = document.getElementById('patient-name');
+      if (nameEl) nameEl.innerText = 'ไม่สามารถโหลดข้อมูลได้';
     }
   } else {
     const urlParams = new URLSearchParams(window.location.search);
+    const paramName = urlParams.get('name');
     initPatientData(
-      urlParams.get('name') || 'นาย สมมติ รักษาดี',
+      paramName || 'นาย สมมติ รักษาดี',
       urlParams.get('age'),
       urlParams.get('uacr')
     );
+
+    if (['admin', 'clinician'].includes(user.role)) {
+      const selector = document.getElementById('patient-selector');
+      if (selector) {
+        try {
+          const res = await fetch('/api/patients-queue', { credentials: 'same-origin' });
+          if (res.ok) {
+            const patients = await res.json();
+            patients.forEach((p) => {
+              const option = document.createElement('option');
+              option.value = p.patient_id;
+              option.textContent = `#${p.patient_id} · ${p.name} (อายุ ${p.age} ปี | UACR: ${p.uacr ?? 'ไม่มี'})`;
+              option.dataset.name = p.name;
+              option.dataset.age = p.age;
+              option.dataset.uacr = p.uacr ?? '';
+
+              if (paramName === p.name) option.selected = true;
+              selector.append(option);
+            });
+
+            if (!paramName && patients.length > 0) {
+              const first = patients[0];
+              selector.value = first.patient_id;
+              initPatientData(first.name, first.age, first.uacr);
+            }
+
+            selector.addEventListener('change', (e) => {
+              const selected = e.target.selectedOptions[0];
+              if (!selected || !selected.value) {
+                initPatientData('นาย สมมติ รักษาดี', 45, 42);
+              } else {
+                initPatientData(selected.dataset.name, selected.dataset.age, selected.dataset.uacr);
+              }
+            });
+          }
+        } catch (err) {
+          console.error('โหลดรายชื่อผู้ป่วยไม่สำเร็จ:', err);
+        }
+      }
+    }
   }
 });

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,70 +8,102 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css?v=3">
     <script src="auth.js?v=7"></script>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C30.7 5 15 20.7 15 40c0 23.3 35 55 35 55s35-31.7 35-55C85 20.7 69.3 5 50 5zm0 50c-9.4 0-17-7.6-17-17s7.6-17 17-17 17 7.6 17 17-7.6 17-17 17z' fill='%23e53935'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23eeeeee'/%3E%3Cpath d='M47 28h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%23e53935'/%3E%3C/svg%3E">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5C30.7 5 15 20.7 15 40c0 23.3 35 55 35 55s35-31.7 35-55C85 20.7 69.3 5 50 5zm0 50c-9.4 0-17-7.6-17-17s7.6-17 17-17 17 7.6 17 17-7.6 17-17 17z' fill='%23e53935'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23eeeeee'/%3E%3Cpath d='M47 28h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%23e53935'/%3E%3C/svg%3E">
 </head>
+
 <body class="site-background text-slate-800 min-h-screen font-sans selection:bg-emerald-100 selection:text-emerald-900">
 
     <!-- Header -->
     <nav class="border-b border-emerald-900 bg-emerald-950/85 p-4 sticky top-0 backdrop-blur-md z-50">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-2xl font-bold bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">
-                สภาพไตของฉัน
+                สภาพโดยรวมของไต
             </h1>
             <div class="flex flex-wrap items-center gap-2">
-                <a id="backNavigationLink" href="dashboard.html" class="px-4 py-1.5 bg-white/10 text-emerald-100 rounded-full text-sm font-semibold border border-white/20 hover:bg-emerald-700 hover:text-white transition cursor-pointer flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                    <span id="backNavigationLabel">กลับสู่หน้าคิวของผู้ป่วย</span>
+                <a href="patient.html" data-hide-role="admin,clinician,viewer"
+                    class="hidden rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700">
+                    ← กลับหน้าผลตรวจของฉัน
                 </a>
-                <button id="logoutButton" type="button" class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-emerald-100 hover:bg-emerald-800">ออกจากระบบ</button>
+
+                <a href="index.html" data-hide-role="patient"
+                    class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
+                    ← กลับหน้าบันทึกผล
+                </a>
+
+                <a href="dashboard.html" data-hide-role="viewer,patient"
+                    class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700">
+                    ← กลับหน้าคิวผู้ป่วย
+                </a>
+                <button id="logoutButton" type="button"
+                    class="rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-emerald-100 hover:bg-emerald-800">ออกจากระบบ</button>
             </div>
         </div>
     </nav>
+
     <!-- Main Content -->
     <main class="max-w-6xl mx-auto p-6 mt-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
         <section class="surface-soft rounded-3xl p-8 border border-soft shadow-sm relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-48 h-48 bg-emerald-100 rounded-full blur-3xl"></div>
-            
+
             <h2 class="text-xl font-semibold text-slate-700 mb-6 flex items-center gap-2">
-                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                Digital Kidney Profile
+                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                สภาพไตของฉัน
             </h2>
-            
+
             <div class="flex items-center gap-6 mb-8">
-                <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center text-3xl border-2 border-emerald-100">
+                <div
+                    class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center text-3xl border-2 border-emerald-100 shrink-0">
                     👨🏽
                 </div>
-                <div>
-                    <h3 class="text-2xl font-bold" id="patient-name">นาย สมมวย หัวคิด</h3>
-                    <p class="text-slate-400">อายุจริง: <span id="patient-age">45</span> ปี | สถานการณ์จำลอง</p>
+                <div class="flex-1 min-w-0">
+                    <div data-hide-role="patient,viewer" class="mb-2">
+                        <label for="patient-selector" class="sr-only">เลือกผู้ป่วยเพื่อจำลอง</label>
+                        <select id="patient-selector"
+                            class="form-field w-full rounded-lg border border-field px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none">
+                            <option value="">-- เลือกข้อมูลผู้ป่วยจริงในระบบ (หรือใช้ค่าสมมติ) --</option>
+                        </select>
+                    </div>
+                    <h2 id="patient-name" class="text-xl font-bold text-slate-800">นาย สมมติ รักษาดี</h2>
+                    <p class="text-sm text-slate-500">อายุจริง: <span id="patient-age">45</span> ปี | สถานการณ์จำลอง</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-4 mb-6">
                 <div class="result-card p-4 rounded-2xl">
                     <p class="text-sm text-slate-400 mb-1">อายุไตจำลอง (เพื่อการเรียนรู้)</p>
-                    <p class="text-4xl font-bold text-rose-700" id="kidney-age-display">58 <span class="text-lg text-slate-500 font-normal">ปี</span></p>
+                    <p class="text-4xl font-bold text-rose-700" id="kidney-age-display">58 <span
+                            class="text-lg text-slate-500 font-normal">ปี</span></p>
                 </div>
                 <div class="result-card result-card--emphasis p-4 rounded-2xl">
                     <p class="text-sm text-slate-500 mb-1">คะแนนจำลองจากหมวด UACR</p>
-                    <p class="text-4xl font-bold text-rose-700" id="score-display">42<span class="text-lg text-slate-500 font-normal"> คะแนน</span></p>
+                    <p class="text-4xl font-bold text-rose-700" id="score-display">42<span
+                            class="text-lg text-slate-500 font-normal"> คะแนน</span></p>
                 </div>
             </div>
 
             <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl" id="status-box">
                 <p class="font-semibold text-rose-700">สถานะจำลอง: ควรติดตามผล</p>
-                <p class="text-sm text-slate-600 mt-1" id="status-text">สถานะนี้เป็นเพียงตัวอย่างจากแบบจำลอง ไม่สามารถใช้แทนผลตรวจหรือความเห็นแพทย์ได้</p>
+                <p class="text-sm text-slate-600 mt-1" id="status-text">สถานะนี้เป็นเพียงตัวอย่างจากแบบจำลอง
+                    ไม่สามารถใช้แทนผลตรวจหรือความเห็นแพทย์ได้</p>
             </div>
         </section>
+
         <section class="surface-soft rounded-3xl p-8 border border-soft shadow-sm">
             <h2 class="text-xl font-semibold text-emerald-600 mb-2">สถานการณ์จำลองเพื่อการเรียนรู้</h2>
-            <p class="text-sm text-slate-500 mb-4">ปรับแถบเลื่อนเพื่อดูตัวอย่างผลจากการเปลี่ยนพฤติกรรม</p><p class="mb-8 rounded-lg bg-emerald-50 px-3 py-2 text-xs leading-relaxed text-emerald-800">ตัวเลขเป็นแบบจำลองเพื่อการเรียนรู้ ไม่ใช่การพยากรณ์หรือคำวินิจฉัยทางการแพทย์</p>
+            <p class="text-sm text-slate-500 mb-4">ปรับแถบเลื่อนเพื่อดูตัวอย่างผลจากการเปลี่ยนพฤติกรรม</p>
+            <p class="mb-8 rounded-lg bg-emerald-50 px-3 py-2 text-xs leading-relaxed text-emerald-800">
+                ตัวเลขเป็นแบบจำลองเพื่อการเรียนรู้ ไม่ใช่การพยากรณ์หรือคำวินิจฉัยทางการแพทย์</p>
             <div class="mb-8">
                 <div class="flex justify-between mb-2">
                     <label class="font-medium text-slate-700">🧂 ลดการกินเค็ม (โซเดียม)</label>
                     <span id="sodium-val" class="text-emerald-600 font-bold">0%</span>
                 </div>
-                <input type="range" id="sodium-slider" min="0" max="100" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <input type="range" id="sodium-slider" min="0" max="100" value="0"
+                    class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
                 <div class="flex justify-between text-xs text-slate-500 mt-1">
                     <span>เท่าเดิม</span>
                     <span>ลดลง 100%</span>
@@ -81,7 +114,8 @@
                     <label class="font-medium text-slate-700">🧁 ลดการกินหวาน (คุมน้ำตาล)</label>
                     <span id="sugar-val" class="text-emerald-600 font-bold">0%</span>
                 </div>
-                <input type="range" id="sugar-slider" min="0" max="100" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <input type="range" id="sugar-slider" min="0" max="100" value="0"
+                    class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
                 <div class="flex justify-between text-xs text-slate-500 mt-1">
                     <span>เท่าเดิม</span>
                     <span>ลดลง 100%</span>
@@ -92,7 +126,8 @@
                     <label class="font-medium text-slate-700">🏃‍♂️ ออกกำลังกายเพิ่ม</label>
                     <span id="exercise-val" class="text-emerald-600 font-bold">0 วัน/สัปดาห์</span>
                 </div>
-                <input type="range" id="exercise-slider" min="0" max="7" step="1" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <input type="range" id="exercise-slider" min="0" max="7" step="1" value="0"
+                    class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
                 <div class="flex justify-between text-xs text-slate-500 mt-1">
                     <span>เท่าเดิม</span>
                     <span>ทุกวัน (7 วัน)</span>
@@ -100,7 +135,8 @@
             </div>
             <div class="mt-8 pt-6 border-t border-soft">
                 <div class="flex gap-4">
-                    <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-100 flex-shrink-0">
+                    <div
+                        class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-100 flex-shrink-0">
                         🤖
                     </div>
                     <div>
@@ -113,6 +149,8 @@
             </div>
         </section>
     </main>
+
     <script src="kidney-twin.js"></script>
 </body>
+
 </html>
